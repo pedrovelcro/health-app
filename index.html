@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limpar Para Curar - Sistema Interativo de Saúde</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h1>🌿 Limpar Para Curar</h1>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a>
+                    <a href="#identifier" class="nav-link" data-section="identifier">Identificador</a>
+                    <a href="#treatments" class="nav-link" data-section="treatments">Tratamentos</a>
+                    <a href="#recipes" class="nav-link" data-section="recipes">Receitas</a>
+                    <a href="#beet-test" class="nav-link" data-section="beetTest">Teste Beterraba</a>
+                    <a href="#foods" class="nav-link" data-section="foods">Alimentos</a>
+                    <a href="#protocols" class="nav-link" data-section="protocols">Protocolos</a>
+                    <a href="#clay-therapy" class="nav-link" data-section="clayTherapy">Argila</a>
+                    <a href="#natural-hygiene" class="nav-link" data-section="naturalHygiene">Higiene</a>
+                    <a href="#ph-balance" class="nav-link" data-section="phBalance">pH</a>
+                    <a href="#spiritual" class="nav-link" data-section="spiritual">Espiritual</a>
+                    <a href="#emergency" class="nav-link" data-section="emergency">Emergência</a>
+                    <a href="#progress" class="nav-link" data-section="progress">Progresso</a>
+                </div>
+                <button class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="container">
+                    <div class="hero">
+                        <h2>Bem-vindo ao Sistema Limpar Para Curar</h2>
+                        <p>Uma abordagem holística para recuperar a sua saúde através da limpeza e cura natural do organismo.</p>
+                    </div>
+
+                    <div class="quick-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-info">
+                                <h3 id="daysActive">0</h3>
+                                <p>Dias no Programa</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-info">
+                                <h3 id="completedTasks">0</h3>
+                                <p>Tarefas Completas</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-info">
+                                <h3 id="currentProtocol">Nenhum</h3>
+                                <p>Protocolo Atual</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card dashboard-card" data-section="identifier">
+                            <div class="card__body">
+                                <h3>🔍 Identificador de Problemas</h3>
+                                <p>Descubra as causas dos seus sintomas e receba recomendações personalizadas</p>
+                                <button class="btn btn--primary">Começar Avaliação</button>
+                            </div>
+                        </div>
+
+                        <div class="card dashboard-card" data-section="beetTest">
+                            <div class="card__body">
+                                <h3>🥕 Teste da Beterraba</h3>
+                                <p>Avalie a velocidade do seu trânsito intestinal</p>
+                                <button class="btn btn--primary">Fazer Teste</button>
+                            </div>
+                        </div>
+
+                        <div class="card dashboard-card" data-section="recipes">
+                            <div class="card__body">
+                                <h3>⚗️ Calculadora de Receitas</h3>
+                                <p>Calcule receitas terapêuticas personalizadas</p>
+                                <button class="btn btn--primary">Calcular</button>
+                            </div>
+                        </div>
+
+                        <div class="card dashboard-card" data-section="protocols">
+                            <div class="card__body">
+                                <h3>📋 Protocolos</h3>
+                                <p>Planos de 21 dias para reset completo</p>
+                                <button class="btn btn--primary">Ver Protocolos</button>
+                            </div>
+                        </div>
+
+                        <div class="card dashboard-card" data-section="progress">
+                            <div class="card__body">
+                                <h3>📈 Monitor de Progresso</h3>
+                                <p>Acompanhe a sua evolução diária</p>
+                                <button class="btn btn--primary">Ver Progresso</button>
+                            </div>
+                        </div>
+
+                        <div class="card dashboard-card" data-section="foods">
+                            <div class="card__body">
+                                <h3>🥗 Base de Alimentos</h3>
+                                <p>Alimentos curativos vs prejudiciais</p>
+                                <button class="btn btn--primary">Explorar</button>
+                            </div>
+                        </div>
+
+                        <div class="card dashboard-card" data-section="clayTherapy">
+                            <div class="card__body">
+                                <h3>🏺 Terapia com Argila</h3>
+                                <p>Uso interno e externo de argilas terapêuticas</p>
+                                <button class="btn btn--primary">Explorar</button>
+                            </div>
+                        </div>
+
+                        <div class="card dashboard-card" data-section="naturalHygiene">
+                            <div class="card__body">
+                                <h3>🧴 Higiene Natural</h3>
+                                <p>Receitas naturais para cuidados pessoais</p>
+                                <button class="btn btn--primary">Criar</button>
+                            </div>
+                        </div>
+
+                        <div class="card dashboard-card" data-section="phBalance">
+                            <div class="card__body">
+                                <h3>⚖️ Equilíbrio pH</h3>
+                                <p>Monitoramento e balanceamento do pH corporal</p>
+                                <button class="btn btn--primary">Verificar</button>
+                            </div>
+                        </div>
+
+                        <div class="card dashboard-card" data-section="spiritual">
+                            <div class="card__body">
+                                <h3>🧘 Práticas Espirituais</h3>
+                                <p>Cura emocional e espiritual integrada</p>
+                                <button class="btn btn--primary">Praticar</button>
+                            </div>
+                        </div>
+
+                        <div class="card dashboard-card" data-section="emergency">
+                            <div class="card__body">
+                                <h3>🚨 Protocolos Emergência</h3>
+                                <p>Soluções rápidas para problemas agudos</p>
+                                <button class="btn btn--primary">Aceder</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Problem Identifier Section -->
+            <section id="identifier" class="section">
+                <div class="container">
+                    <h2>🔍 Identificador de Problemas</h2>
+                    <p>Selecione os seus sintomas para receber recomendações personalizadas:</p>
+                    
+                    <div class="symptom-categories">
+                        <div class="category-section">
+                            <h3>Problemas Digestivos</h3>
+                            <div class="symptom-grid" id="digestiveSymptoms"></div>
+                        </div>
+                        
+                        <div class="category-section">
+                            <h3>Problemas Sistémicos</h3>
+                            <div class="symptom-grid" id="systemicSymptoms"></div>
+                        </div>
+                    </div>
+
+                    <div class="selected-symptoms" id="selectedSymptoms" style="display: none;">
+                        <h3>Sintomas Selecionados:</h3>
+                        <div class="symptom-tags" id="symptomTags"></div>
+                        <button class="btn btn--primary" id="getRecommendations">Obter Recomendações</button>
+                    </div>
+
+                    <div class="recommendations" id="recommendations" style="display: none;"></div>
+                </div>
+            </section>
+
+            <!-- Treatments Section -->
+            <section id="treatments" class="section">
+                <div class="container">
+                    <h2>💊 Base de Tratamentos</h2>
+                    
+                    <div class="search-filters">
+                        <input type="text" id="treatmentSearch" class="form-control" placeholder="Pesquisar tratamentos...">
+                        <div class="filter-tags">
+                            <button class="filter-tag active" data-filter="all">Todos</button>
+                            <button class="filter-tag" data-filter="digestive">Digestivos</button>
+                            <button class="filter-tag" data-filter="systemic">Sistémicos</button>
+                        </div>
+                    </div>
+
+                    <div class="treatments-grid" id="treatmentsGrid"></div>
+                </div>
+            </section>
+
+            <!-- Recipes Section -->
+            <section id="recipes" class="section">
+                <div class="container">
+                    <h2>⚗️ Calculadora de Receitas</h2>
+                    
+                    <div class="recipe-selector">
+                        <h3>Selecione uma receita:</h3>
+                        <select id="recipeSelect" class="form-control">
+                            <option value="">Escolha uma receita...</option>
+                        </select>
+                    </div>
+
+                    <div class="recipe-calculator" id="recipeCalculator" style="display: none;">
+                        <div class="recipe-details">
+                            <div class="recipe-info" id="recipeInfo"></div>
+                            <div class="recipe-ingredients">
+                                <h4>Ingredientes:</h4>
+                                <div class="quantity-controls">
+                                    <label>Multiplicador de quantidade:</label>
+                                    <div class="quantity-input">
+                                        <button type="button" id="decreaseQty">-</button>
+                                        <input type="number" id="quantityMultiplier" value="1" min="0.5" max="10" step="0.5">
+                                        <button type="button" id="increaseQty">+</button>
+                                    </div>
+                                </div>
+                                <div class="ingredients-list" id="ingredientsList"></div>
+                            </div>
+                            <div class="shopping-list">
+                                <h4>Lista de Compras:</h4>
+                                <div id="shoppingList"></div>
+                                <button class="btn btn--secondary" id="printShoppingList">Imprimir Lista</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Beet Test Section -->
+            <section id="beetTest" class="section">
+                <div class="container">
+                    <h2>🥕 Teste da Beterraba</h2>
+                    <p>Este teste mede a velocidade do seu trânsito intestinal</p>
+
+                    <div class="beet-test-container">
+                        <div class="test-instructions">
+                            <h3>Como fazer o teste:</h3>
+                            <ol>
+                                <li>Raspe beterraba crua finamente ou faça sumo</li>
+                                <li>Coma/beba numa refeição</li>
+                                <li>Anote a hora do consumo</li>
+                                <li>Observe quando o xixi ou cocó ficam rosa/vermelho</li>
+                                <li>Calcule as horas decorridas</li>
+                            </ol>
+                        </div>
+
+                        <div class="test-tracker">
+                            <h3>Registar Teste:</h3>
+                            <div class="form-group">
+                                <label>Data e hora do consumo:</label>
+                                <input type="datetime-local" id="consumptionTime" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Data e hora da coloração:</label>
+                                <input type="datetime-local" id="colorationTime" class="form-control">
+                            </div>
+                            <button class="btn btn--primary" id="calculateTransit">Calcular Trânsito</button>
+                        </div>
+
+                        <div class="test-result" id="testResult" style="display: none;"></div>
+                        
+                        <div class="test-history">
+                            <h3>Histórico de Testes:</h3>
+                            <div class="history-chart" id="historyChart"></div>
+                            <div class="history-list" id="historyList"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Foods Section -->
+            <section id="foods" class="section">
+                <div class="container">
+                    <h2>🥗 Base de Dados de Alimentos</h2>
+                    
+                    <div class="food-tabs">
+                        <button class="tab-btn active" data-tab="healing">Alimentos Curativos</button>
+                        <button class="tab-btn" data-tab="harmful">Alimentos Prejudiciais</button>
+                    </div>
+
+                    <div class="search-container">
+                        <input type="text" id="foodSearch" class="form-control" placeholder="Pesquisar alimentos...">
+                    </div>
+
+                    <div class="food-content" id="healingFoods">
+                        <div class="foods-grid" id="healingFoodsGrid"></div>
+                    </div>
+
+                    <div class="food-content" id="harmfulFoods" style="display: none;">
+                        <div class="foods-grid" id="harmfulFoodsGrid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Protocols Section -->
+            <section id="protocols" class="section">
+                <div class="container">
+                    <h2>📋 Protocolos de Tratamento</h2>
+                    
+                    <div class="protocol-tabs">
+                        <button class="tab-btn active" data-tab="protocol90">Protocolo 90 Dias</button>
+                        <button class="tab-btn" data-tab="reset21">Reset 21 Dias</button>
+                        <button class="tab-btn" data-tab="anticandida">Anti-Candida</button>
+                        <button class="tab-btn" data-tab="constitution">Constitucional</button>
+                    </div>
+
+                    <div class="protocol-content" id="protocol90">
+                        <div class="protocol-overview">
+                            <h3>Protocolo Mestre 90 Dias - Transformação Completa</h3>
+                            <p>Programa completo de transformação em 3 fases: Reset, Reconstrução e Integração</p>
+                            <div class="protocol-phases-overview">
+                                <div class="phase-overview">
+                                    <h4>Fase 1: Reset Fundamental (Dias 1-21)</h4>
+                                    <p>Eliminar toxinas básicas e quebrar vícios alimentares</p>
+                                </div>
+                                <div class="phase-overview">
+                                    <h4>Fase 2: Reconstrução Profunda (Dias 22-63)</h4>
+                                    <p>Consolidar ganhos e personalizar protocolo</p>
+                                </div>
+                                <div class="phase-overview">
+                                    <h4>Fase 3: Integração e Maestria (Dias 64-90)</h4>
+                                    <p>Autonomia na gestão de saúde e intuição corporal</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="protocol-navigator">
+                            <div class="phase-selector">
+                                <label>Selecionar Fase:</label>
+                                <select id="phaseSelector" class="form-control">
+                                    <option value="phase1">Fase 1: Reset Fundamental</option>
+                                    <option value="phase2">Fase 2: Reconstrução</option>
+                                    <option value="phase3">Fase 3: Integração</option>
+                                </select>
+                            </div>
+                            <div class="week-selector">
+                                <label>Semana:</label>
+                                <select id="weekSelector" class="form-control"></select>
+                            </div>
+                        </div>
+                        <div class="phase-details" id="phaseDetails"></div>
+                        <button class="btn btn--primary" id="start90Protocol">Iniciar Protocolo 90 Dias</button>
+                    </div>
+
+                    <div class="protocol-content" id="reset21" style="display: none;">
+                        <div class="protocol-overview">
+                            <h3>Protocolo Reset Completo - 21 Dias</h3>
+                            <p>Programa completo de limpeza e regeneração em 3 fases</p>
+                        </div>
+                        <div class="protocol-weeks" id="protocolWeeks"></div>
+                        <button class="btn btn--primary" id="startProtocol">Iniciar Protocolo</button>
+                    </div>
+
+                    <div class="protocol-content" id="constitution" style="display: none;">
+                        <div class="constitution-assessment">
+                            <h3>Avaliação Constitucional</h3>
+                            <p>Descubra o seu tipo constitucional para personalizar o protocolo</p>
+                            <div class="constitution-quiz">
+                                <h4>Questionário Constitucional</h4>
+                                <form id="constitutionQuiz">
+                                    <div class="quiz-questions" id="constitutionQuestions"></div>
+                                    <button type="submit" class="btn btn--primary">Avaliar Constituição</button>
+                                </form>
+                            </div>
+                            <div class="constitution-result" id="constitutionResult" style="display: none;"></div>
+                        </div>
+                        <div class="constitution-protocols">
+                            <h3>Protocolos por Tipo Constitucional</h3>
+                            <div class="constitution-cards" id="constitutionCards"></div>
+                        </div>
+                    </div>
+
+                    <div class="protocol-content" id="anticandida" style="display: none;">
+                        <div class="protocol-overview">
+                            <h3>Protocolo Anti-Candida Intensivo</h3>
+                            <p>Programa específico para eliminação de fungos e candida</p>
+                        </div>
+                        <div class="protocol-phases" id="protocolPhases"></div>
+                        <button class="btn btn--primary" id="startAntiCandida">Iniciar Protocolo</button>
+                    </div>
+
+                    <div class="water-kefir-guide">
+                        <h3>🍿 Guia Completo de Kefir de Água</h3>
+                        <div class="kefir-tabs">
+                            <button class="tab-btn active" data-tab="process">Processo</button>
+                            <button class="tab-btn" data-tab="monitoring">Monitoramento</button>
+                            <button class="tab-btn" data-tab="troubleshooting">Resolução</button>
+                            <button class="tab-btn" data-tab="benefits">Benefícios</button>
+                        </div>
+                        <div class="kefir-content" id="kefirProcess">
+                            <div class="step-by-step" id="kefirSteps"></div>
+                            <div class="fermentation-timer">
+                                <h4>Timer de Fermentação</h4>
+                                <div class="timer-controls">
+                                    <button class="btn btn--primary" id="startKefirTimer">Iniciar Fermentação</button>
+                                    <div class="timer-display" id="kefirTimerDisplay">00:00</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="kefir-content" id="kefirMonitoring" style="display: none;">
+                            <div class="quality-checker">
+                                <h4>Verificador de Qualidade</h4>
+                                <form id="kefirQualityForm">
+                                    <div class="quality-indicators" id="qualityIndicators"></div>
+                                    <button type="submit" class="btn btn--primary">Verificar Qualidade</button>
+                                </form>
+                                <div id="qualityResult" class="quality-result" style="display: none;"></div>
+                            </div>
+                        </div>
+                        <div class="kefir-content" id="kefirTroubleshooting" style="display: none;">
+                            <div class="troubleshooting-guide" id="troubleshootingGuide"></div>
+                        </div>
+                        <div class="kefir-content" id="kefirBenefits" style="display: none;">
+                            <div class="benefits-tracker" id="kefirBenefitsTracker"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Clay Therapy Section -->
+            <section id="clayTherapy" class="section">
+                <div class="container">
+                    <h2>🏺 Centro de Terapia com Argila</h2>
+                    
+                    <div class="clay-tabs">
+                        <button class="tab-btn active" data-tab="types">Tipos de Argila</button>
+                        <button class="tab-btn" data-tab="internal">Uso Interno</button>
+                        <button class="tab-btn" data-tab="external">Uso Externo</button>
+                        <button class="tab-btn" data-tab="protocols">Protocolos</button>
+                    </div>
+
+                    <div class="clay-content" id="clayTypes">
+                        <div class="clay-types-grid" id="clayTypesGrid"></div>
+                    </div>
+
+                    <div class="clay-content" id="clayInternal" style="display: none;">
+                        <div class="internal-protocol">
+                            <h3>Protocolo Básico de Uso Interno</h3>
+                            <div class="protocol-steps" id="internalSteps"></div>
+                            <div class="dosage-calculator">
+                                <h4>Calculadora de Dosagem</h4>
+                                <div class="form-group">
+                                    <label>Peso corporal (kg):</label>
+                                    <input type="number" id="bodyWeight" class="form-control" min="30" max="150" step="1">
+                                </div>
+                                <div class="form-group">
+                                    <label>Semana do protocolo:</label>
+                                    <select id="protocolWeek" class="form-control">
+                                        <option value="1">Semana 1 - Só água de argila</option>
+                                        <option value="2">Semana 2 - Incluir sedimento</option>
+                                        <option value="3">Semana 3+ - Dose completa</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn--primary" id="calculateDosage">Calcular Dosagem</button>
+                                <div id="dosageResult" class="dosage-result" style="display: none;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="clay-content" id="clayExternal" style="display: none;">
+                        <div class="external-applications">
+                            <h3>Aplicações Externas</h3>
+                            <div class="applications-grid" id="externalApplications"></div>
+                        </div>
+                    </div>
+
+                    <div class="clay-content" id="clayProtocols" style="display: none;">
+                        <div class="specific-protocols">
+                            <h3>Protocolos Específicos por Condição</h3>
+                            <div class="protocols-grid" id="clayProtocolsGrid"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Natural Hygiene Section -->
+            <section id="naturalHygiene" class="section">
+                <div class="container">
+                    <h2>🧴 Laboratório de Higiene Natural</h2>
+                    
+                    <div class="hygiene-tabs">
+                        <button class="tab-btn active" data-tab="toothpaste">Pasta Dentes</button>
+                        <button class="tab-btn" data-tab="deodorant">Desodorizante</button>
+                        <button class="tab-btn" data-tab="oilpulling">Oil Pulling</button>
+                        <button class="tab-btn" data-tab="cleaning">Limpeza Casa</button>
+                    </div>
+
+                    <div class="hygiene-content" id="toothpaste">
+                        <div class="recipe-creator">
+                            <h3>Criador de Pasta de Dentes Natural</h3>
+                            <div class="recipe-selector">
+                                <label>Escolha o tipo:</label>
+                                <select id="toothpasteType" class="form-control">
+                                    <option value="mineralizing">Base Mineralizante</option>
+                                    <option value="antiseptic">Versão Antisséptica</option>
+                                    <option value="whitening">Branqueamento Natural</option>
+                                </select>
+                            </div>
+                            <div class="quantity-selector">
+                                <label>Quantidade de doses:</label>
+                                <input type="range" id="toothpasteQuantity" min="1" max="10" value="1" class="form-control">
+                                <span id="quantityDisplay">1x</span>
+                            </div>
+                            <div class="recipe-output" id="toothpasteRecipe"></div>
+                            <button class="btn btn--primary" id="generateToothpaste">Gerar Receita</button>
+                        </div>
+                    </div>
+
+                    <div class="hygiene-content" id="deodorant" style="display: none;">
+                        <div class="deodorant-creator">
+                            <h3>Criador de Desodorizante Natural</h3>
+                            <div class="version-tabs">
+                                <button class="version-btn active" data-version="powder">Versão Pó</button>
+                                <button class="version-btn" data-version="cream">Versão Creme</button>
+                                <button class="version-btn" data-version="sensitive">Pele Sensível</button>
+                            </div>
+                            <div class="deodorant-options">
+                                <div class="form-group">
+                                    <label>Óleos essenciais preferidos:</label>
+                                    <div class="oil-checkboxes" id="essentialOils"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Quantidade:</label>
+                                    <input type="range" id="deodorantQuantity" min="1" max="5" value="1" class="form-control">
+                                    <span id="deoQuantityDisplay">1x</span>
+                                </div>
+                            </div>
+                            <div class="recipe-output" id="deodorantRecipe"></div>
+                            <button class="btn btn--primary" id="generateDeodorant">Gerar Receita</button>
+                        </div>
+                    </div>
+
+                    <div class="hygiene-content" id="oilpulling" style="display: none;">
+                        <div class="oil-pulling-tracker">
+                            <h3>Tracker Oil Pulling</h3>
+                            <div class="timer-section">
+                                <div class="oil-timer">
+                                    <div class="timer-display" id="timerDisplay">15:00</div>
+                                    <div class="timer-controls">
+                                        <button class="btn btn--primary" id="startTimer">Iniciar</button>
+                                        <button class="btn btn--secondary" id="pauseTimer">Pausar</button>
+                                        <button class="btn btn--outline" id="resetTimer">Reset</button>
+                                    </div>
+                                </div>
+                                <div class="oil-selection">
+                                    <label>Óleo utilizado hoje:</label>
+                                    <select id="oilType" class="form-control">
+                                        <option value="coconut">Óleo de Coco</option>
+                                        <option value="sesame">Óleo de Gergelim</option>
+                                        <option value="sunflower">Óleo de Girassol</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="tracking-section">
+                                <h4>Benefícios Observados</h4>
+                                <div class="benefits-tracking" id="benefitsTracking"></div>
+                                <button class="btn btn--primary" id="saveOilPulling">Registar Sessão</button>
+                            </div>
+                            <div class="oil-pulling-history">
+                                <h4>Histórico (últimos 30 dias)</h4>
+                                <div id="oilPullingHistory"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hygiene-content" id="cleaning" style="display: none;">
+                        <div class="cleaning-recipes">
+                            <h3>Receitas de Limpeza Doméstica</h3>
+                            <div class="cleaning-grid" id="cleaningRecipes"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- pH Balance Section -->
+            <section id="phBalance" class="section">
+                <div class="container">
+                    <h2>⚖️ Centro de Equilíbrio de pH</h2>
+                    
+                    <div class="ph-education">
+                        <div class="ph-importance">
+                            <h3>Porquê o pH é Crucial</h3>
+                            <div class="ph-comparison">
+                                <div class="acidosis-effects">
+                                    <h4 class="text-error">Acidose Promove:</h4>
+                                    <ul id="acidosisEffects"></ul>
+                                </div>
+                                <div class="alkaline-effects">
+                                    <h4 class="text-success">Alcalinidade Promove:</h4>
+                                    <ul id="alkalineEffects"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ph-testing">
+                        <h3>Teste de pH em Casa</h3>
+                        <div class="testing-guide">
+                            <div class="materials-needed">
+                                <h4>Materiais Necessários:</h4>
+                                <ul id="testingMaterials"></ul>
+                            </div>
+                            <div class="ph-tracker">
+                                <h4>Registar Teste pH</h4>
+                                <div class="form-group">
+                                    <label>Data do teste:</label>
+                                    <input type="date" id="phTestDate" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>Valor pH (primeira urina da manhã):</label>
+                                    <input type="number" id="phValue" class="form-control" min="5.0" max="8.0" step="0.1">
+                                </div>
+                                <button class="btn btn--primary" id="savePHTest">Registar Teste</button>
+                            </div>
+                        </div>
+                        <div class="ph-interpretation" id="phInterpretation"></div>
+                        <div class="ph-history">
+                            <h4>Histórico de pH</h4>
+                            <canvas id="phChart" style="max-height: 300px;"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="food-ph-database">
+                        <h3>Base de Dados de Alimentos por pH</h3>
+                        <div class="ph-tabs">
+                            <button class="tab-btn active" data-tab="acidifying">Acidificantes</button>
+                            <button class="tab-btn" data-tab="alkalizing">Alcalinizantes</button>
+                        </div>
+                        <div class="ph-foods" id="acidifyingFoods">
+                            <div class="ph-food-grid" id="acidifyingGrid"></div>
+                        </div>
+                        <div class="ph-foods" id="alkalizingFoods" style="display: none;">
+                            <div class="ph-food-grid" id="alkalizingGrid"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Spiritual Practices Section -->
+            <section id="spiritual" class="section">
+                <div class="container">
+                    <h2>🧘 Suíte de Práticas Espirituais</h2>
+                    
+                    <div class="spiritual-tabs">
+                        <button class="tab-btn active" data-tab="emotional-digestion">Digestão Emocional</button>
+                        <button class="tab-btn" data-tab="manifestation">Manifestação</button>
+                        <button class="tab-btn" data-tab="daily-practices">Práticas Diárias</button>
+                        <button class="tab-btn" data-tab="affirmations">Afirmações</button>
+                    </div>
+
+                    <div class="spiritual-content" id="emotional-digestion">
+                        <div class="emotional-concept">
+                            <h3>Conceito: Digestão Emocional</h3>
+                            <p class="concept-intro">Para boa digestão física preciso boa digestão emocional</p>
+                            <div class="undigested-situations">
+                                <h4>Situações "Não Digeridas":</h4>
+                                <ul id="undigestedList"></ul>
+                            </div>
+                            <div class="emotional-assessment">
+                                <h4>Auto-Avaliação Emocional</h4>
+                                <form id="emotionalAssessment">
+                                    <div class="assessment-questions" id="assessmentQuestions"></div>
+                                    <button type="submit" class="btn btn--primary">Avaliar Estado Emocional</button>
+                                </form>
+                                <div id="emotionalResult" class="assessment-result" style="display: none;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="spiritual-content" id="manifestation" style="display: none;">
+                        <div class="manifestation-guide">
+                            <h3>Manifestação &amp; Cura</h3>
+                            <div class="vibration-comparison">
+                                <div class="low-vibration">
+                                    <h4 class="text-error">Foco Baixa Vibração</h4>
+                                    <div id="lowVibrationExamples"></div>
+                                </div>
+                                <div class="high-vibration">
+                                    <h4 class="text-success">Foco Alta Vibração</h4>
+                                    <div id="highVibrationExamples"></div>
+                                </div>
+                            </div>
+                            <div class="manifestation-tracker">
+                                <h4>Tracker de Manifestação Diária</h4>
+                                <form id="manifestationForm">
+                                    <div class="form-group">
+                                        <label>Como me sinto hoje (1-10):</label>
+                                        <input type="range" name="feeling" min="1" max="10" value="5" class="form-control">
+                                        <span class="range-value">5</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Afirmações feitas hoje:</label>
+                                        <textarea name="affirmations" class="form-control" rows="3"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Visualizações realizadas:</label>
+                                        <select name="visualization" class="form-control">
+                                            <option value="none">Nenhuma</option>
+                                            <option value="morning">Manhã</option>
+                                            <option value="evening">Noite</option>
+                                            <option value="both">Ambas</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn--primary">Registar Dia</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="spiritual-content" id="daily-practices" style="display: none;">
+                        <div class="practices-guide">
+                            <h3>Práticas Espirituais Diárias</h3>
+                            <div class="practice-cards" id="practiceCards"></div>
+                            <div class="guided-session">
+                                <h4>Sessão Guiada</h4>
+                                <div class="session-selector">
+                                    <label>Escolha uma prática:</label>
+                                    <select id="practiceType" class="form-control">
+                                        <option value="morning-visualization">Visualização Matinal</option>
+                                        <option value="sacred-meal">Protocolo Refeição Sagrada</option>
+                                        <option value="gratitude">Prática de Gratidão</option>
+                                    </select>
+                                </div>
+                                <div class="session-timer">
+                                    <div class="practice-timer">
+                                        <div id="practiceTimerDisplay">10:00</div>
+                                        <button class="btn btn--primary" id="startPractice">Iniciar Prática</button>
+                                    </div>
+                                </div>
+                                <div class="session-guide" id="sessionGuide"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="spiritual-content" id="affirmations" style="display: none;">
+                        <div class="affirmation-creator">
+                            <h3>Criador de Afirmações Personalizadas</h3>
+                            <div class="affirmation-categories">
+                                <h4>Categorias de Cura:</h4>
+                                <div class="category-buttons" id="affirmationCategories"></div>
+                            </div>
+                            <div class="generated-affirmations" id="generatedAffirmations"></div>
+                            <div class="custom-affirmation">
+                                <h4>Criar Afirmação Personalizada</h4>
+                                <textarea id="customAffirmationText" class="form-control" rows="3" placeholder="Escreva a sua afirmação..."></textarea>
+                                <button class="btn btn--primary" id="saveCustomAffirmation">Guardar Afirmação</button>
+                            </div>
+                            <div class="affirmation-library">
+                                <h4>Biblioteca Pessoal</h4>
+                                <div id="personalAffirmations"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Emergency Protocols Section -->
+            <section id="emergency" class="section">
+                <div class="container">
+                    <h2>🚨 Centro de Resposta de Emergência</h2>
+                    
+                    <div class="emergency-disclaimer">
+                        <div class="alert alert-warning">
+                            <strong>Importante:</strong> Em situações graves, procure sempre ajuda médica profissional. 
+                            Estes protocolos são para situações não graves e como apoio complementar.
+                        </div>
+                    </div>
+
+                    <div class="emergency-selector">
+                        <h3>Selecione a Situação de Emergência:</h3>
+                        <div class="emergency-grid" id="emergencyGrid"></div>
+                    </div>
+
+                    <div class="emergency-protocol" id="emergencyProtocol" style="display: none;">
+                        <div class="protocol-header">
+                            <h3 id="protocolTitle"></h3>
+                            <div class="urgency-level" id="urgencyLevel"></div>
+                        </div>
+                        <div class="protocol-steps">
+                            <div class="immediate-actions">
+                                <h4>Ações Imediatas (primeiros 30 min)</h4>
+                                <ul id="immediateActions"></ul>
+                            </div>
+                            <div class="short-term-actions">
+                                <h4>Nas Próximas Horas</h4>
+                                <ul id="shortTermActions"></ul>
+                            </div>
+                            <div class="support-measures">
+                                <h4>Medidas de Apoio</h4>
+                                <ul id="supportMeasures"></ul>
+                            </div>
+                        </div>
+                        <div class="when-seek-help">
+                            <h4 class="text-error">Procurar Ajuda Médica Se:</h4>
+                            <ul id="seekHelpSigns"></ul>
+                        </div>
+                    </div>
+
+                    <div class="emergency-kit">
+                        <h3>Kit de Emergência Natural</h3>
+                        <p>Itens essenciais para ter sempre em casa:</p>
+                        <div class="kit-checklist" id="emergencyKit"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section id="progress" class="section">
+                <div class="container">
+                    <h2>📈 Monitor de Progresso</h2>
+                    
+                    <div class="progress-tabs">
+                        <button class="tab-btn active" data-tab="daily">Registo Diário</button>
+                        <button class="tab-btn" data-tab="weekly">Registo Semanal</button>
+                        <button class="tab-btn" data-tab="analytics">Análises</button>
+                    </div>
+
+                    <div class="progress-content" id="daily">
+                        <div class="daily-tracker">
+                            <h3>Registo de Hoje</h3>
+                            <form id="dailyForm">
+                                <div class="tracker-section">
+                                    <h4>Evacuações</h4>
+                                    <div class="form-group">
+                                        <label>Número de vezes hoje:</label>
+                                        <input type="number" name="bowelMovements" class="form-control" min="0" max="20">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Consistência:</label>
+                                        <select name="consistency" class="form-control">
+                                            <option value="">Selecione...</option>
+                                            <option value="formed">Formadas</option>
+                                            <option value="soft">Pastosas</option>
+                                            <option value="liquid">Líquidas</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="tracker-section">
+                                    <h4>Níveis de Energia</h4>
+                                    <div class="energy-scale">
+                                        <label>Manhã (1-10):</label>
+                                        <input type="range" name="energyMorning" min="1" max="10" value="5" class="energy-slider">
+                                        <span class="energy-value">5</span>
+                                    </div>
+                                    <div class="energy-scale">
+                                        <label>Tarde (1-10):</label>
+                                        <input type="range" name="energyAfternoon" min="1" max="10" value="5" class="energy-slider">
+                                        <span class="energy-value">5</span>
+                                    </div>
+                                    <div class="energy-scale">
+                                        <label>Noite (1-10):</label>
+                                        <input type="range" name="energyEvening" min="1" max="10" value="5" class="energy-slider">
+                                        <span class="energy-value">5</span>
+                                    </div>
+                                </div>
+
+                                <div class="tracker-section">
+                                    <h4>Digestão</h4>
+                                    <div class="form-group">
+                                        <label>Sensação após refeições:</label>
+                                        <select name="digestionFeeling" class="form-control">
+                                            <option value="">Selecione...</option>
+                                            <option value="light">Leve</option>
+                                            <option value="normal">Normal</option>
+                                            <option value="heavy">Pesada</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Gases (1-10):</label>
+                                        <input type="range" name="gasLevel" min="1" max="10" value="5" class="form-control">
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn--primary">Guardar Registo</button>
+                            </form>
+                        </div>
+                        
+                        <div class="comprehensive-tracking">
+                            <h4>Monitoração Multidimensional</h4>
+                            <div class="tracking-dimensions">
+                                <div class="physical-tracking">
+                                    <h5>Dimensão Física</h5>
+                                    <div class="tracking-grid" id="physicalTracking"></div>
+                                </div>
+                                <div class="emotional-tracking">
+                                    <h5>Dimensão Emocional</h5>
+                                    <div class="tracking-grid" id="emotionalTracking"></div>
+                                </div>
+                                <div class="spiritual-tracking">
+                                    <h5>Dimensão Espiritual</h5>
+                                    <div class="tracking-grid" id="spiritualTracking"></div>
+                                </div>
+                            </div>
+                            <button class="btn btn--primary" id="saveComprehensiveLog">Guardar Registo Completo</button>
+                        </div>
+                    </div>
+
+                    <div class="progress-content" id="weekly" style="display: none;">
+                        <div class="weekly-tracker">
+                            <h3>Resumo Semanal</h3>
+                            <div class="weekly-stats" id="weeklyStats"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-content" id="analytics" style="display: none;">
+                        <div class="analytics-dashboard">
+                            <h3>Análises de Progresso</h3>
+                            <div class="analytics-overview">
+                                <div class="progress-metrics" id="progressMetrics"></div>
+                            </div>
+                            <div class="charts-container" id="chartsContainer">
+                                <div class="chart-selector">
+                                    <label>Tipo de Gráfico:</label>
+                                    <select id="chartType" class="form-control">
+                                        <option value="energy">Níveis de Energia</option>
+                                        <option value="bowel">Evacuações</option>
+                                        <option value="mood">Humor</option>
+                                        <option value="overall">Progresso Geral</option>
+                                        <option value="beet-test">Testes Beterraba</option>
+                                        <option value="ph">Níveis pH</option>
+                                    </select>
+                                </div>
+                                <canvas id="progressChart" style="max-height: 400px;"></canvas>
+                            </div>
+                            <div class="pattern-recognition">
+                                <h4>Reconhecimento de Padrões</h4>
+                                <div id="patternAnalysis"></div>
+                            </div>
+                            <div class="recommendations">
+                                <h4>Recomendações Baseadas em IA</h4>
+                                <div id="aiRecommendations"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for detailed information -->
+    <div class="modal" id="infoModal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
